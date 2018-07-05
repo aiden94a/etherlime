@@ -78,11 +78,11 @@ describe('Deployed Contracts Wrapper tests', () => {
 		it('should wait for transaction correctly', async () => {
 			const label = 'Transfer Ownership';
 			const transferTransaction = await contractWrapper.contract.transferOwnership(config.randomAddress);
-			const result = await contractWrapper.verboseWaitForTransaction(transferTransaction.hash, label);
-			assert(result.hasOwnProperty('hash'), 'There is no hash property of the result');
+			const result = await contractWrapper.verboseWaitForTransaction(transferTransaction, label);
+			assert(result.hasOwnProperty('transactionHash'), 'There is no transactionHash property of the result');
 			assert(result.hasOwnProperty('blockHash'), 'There is no blockHash property of the result');
-			assert(result.hasOwnProperty('nonce'), 'There is no nonce property of the result');
-			assert(result.hasOwnProperty('data'), 'There is no data property of the result');
+			assert(result.hasOwnProperty('logs'), 'There is no logs property of the result');
+			assert(result.hasOwnProperty('status'), 'There is no status property of the result');
 			const currentRecord = store.getCurrentWorkingRecord();
 			const lastAction = currentRecord.actions[currentRecord.actions.length - 1];
 			assert.strictEqual(lastAction.deployerType, 'DeployedContractWrapper', 'Deployer Type not set correctly');
@@ -93,18 +93,18 @@ describe('Deployed Contracts Wrapper tests', () => {
 
 		it('should wait for transaction without label', async () => {
 			const transferTransaction = await contractWrapper.contract.transferOwnership(config.randomAddress);
-			const result = await contractWrapper.verboseWaitForTransaction(transferTransaction.hash);
-			assert(result.hasOwnProperty('hash'), 'There is no hash property of the result');
+			const result = await contractWrapper.verboseWaitForTransaction(transferTransaction);
+			assert(result.hasOwnProperty('transactionHash'), 'There is no transactionHash property of the result');
 			assert(result.hasOwnProperty('blockHash'), 'There is no blockHash property of the result');
-			assert(result.hasOwnProperty('nonce'), 'There is no nonce property of the result');
-			assert(result.hasOwnProperty('data'), 'There is no data property of the result');
+			assert(result.hasOwnProperty('logs'), 'There is no logs property of the result');
+			assert(result.hasOwnProperty('status'), 'There is no status property of the result');
 		})
 
 		it('should throw on transaction receipt status being 0', async () => {
 
 			const transferTransaction = await contractWrapper.contract.transfer(config.randomAddress, 69);
 			try {
-				await contractWrapper.verboseWaitForTransaction(transferTransaction.hash, 'Throwing transfer function');
+				await contractWrapper.verboseWaitForTransaction(transferTransaction, 'Throwing transfer function');
 				assert.fail('The transaction was supposed to throw an error on receipt status being 0')
 			} catch (e) {
 				assert(e.message.startsWith('Transaction '), 'Incorrect error thrown by wait for transaction')
