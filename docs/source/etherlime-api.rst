@@ -1,4 +1,4 @@
-Etherlime API
+Etherlime Library API
 *************
 
 .. toctree::

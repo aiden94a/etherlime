@@ -35,9 +35,8 @@ Milestones
    :caption: Developer Documentation
 
    getting-started
-   deployer-example
-   etherlime-api
    etherlime-cli
+   etherlime-api
 
 -----
 
